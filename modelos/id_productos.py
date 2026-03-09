@@ -55,3 +55,16 @@ class Producto:
 
     def __str__(self):
         return f"ID: {self._id_producto} | Nombre: {self._nombre} | Cantidad: {self._cantidad} | Precio: ${self._precio:.2f}"
+
+    def to_line(self):
+        """Convierte el producto a una línea de texto para guardar en archivo"""
+        return f"{self._id_producto}|{self._nombre}|{self._cantidad}|{self._precio:.2f}\n"
+
+    @staticmethod
+    def from_line(line: str):
+        """Crea un Producto a partir de una línea de texto del archivo"""
+        try:
+            id_prod, nombre, cantidad, precio = line.strip().split('|')
+            return Producto(id_prod, nombre, int(cantidad), float(precio))
+        except (ValueError, IndexError) as e:
+            raise ValueError(f"Línea corrupta en archivo: {line.strip()} ({e})")

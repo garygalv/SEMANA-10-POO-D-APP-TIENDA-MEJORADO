@@ -2,7 +2,7 @@ from servicios.inventario import Inventario
 
 def mostrar_menu():
     print("\n" + "═" * 50)
-    print("     SISTEMA DE GESTIÓN DE INVENTARIOS - Tienda")
+    print("     SISTEMA DE GESTIÓN DE INVENTARIOS - Mejorado")
     print("═" * 50)
     print("1. Añadir producto")
     print("2. Eliminar producto")
@@ -13,7 +13,8 @@ def mostrar_menu():
     print("═" * 50)
 
 def main():
-    inventario = Inventario()
+    print("Inicializando sistema...")
+    inventario = Inventario()  # carga automática aquí
 
     while True:
         mostrar_menu()
@@ -26,13 +27,12 @@ def main():
         elif opcion == "1":
             id_prod = input("ID único: ").strip()
             nombre = input("Nombre: ").strip()
-            while True:
-                try:
-                    cantidad = int(input("Cantidad: ").strip())
-                    precio = float(input("Precio: ").strip())
-                    break
-                except ValueError:
-                    print("⚠️ Ingresa números válidos para cantidad y precio.")
+            try:
+                cantidad = int(input("Cantidad: ").strip())
+                precio = float(input("Precio: ").strip())
+            except ValueError:
+                print("⚠️ Cantidad y precio deben ser números.")
+                continue
             print(inventario.anadir_producto(id_prod, nombre, cantidad, precio))
 
         elif opcion == "2":
@@ -41,10 +41,12 @@ def main():
 
         elif opcion == "3":
             id_prod = input("ID del producto a actualizar: ").strip()
-            nueva_cant = input("Nueva cantidad (deja vacío si no cambias): ").strip()
-            nueva_cant = int(nueva_cant) if nueva_cant else None
-            nuevo_prec = input("Nuevo precio (deja vacío si no cambias): ").strip()
-            nuevo_prec = float(nuevo_prec) if nuevo_prec else None
+            cant_str = input("Nueva cantidad (Enter para no cambiar): ").strip()
+            prec_str = input("Nuevo precio (Enter para no cambiar): ").strip()
+
+            nueva_cant = int(cant_str) if cant_str else None
+            nuevo_prec = float(prec_str) if prec_str else None
+
             print(inventario.actualizar_producto(id_prod, nueva_cant, nuevo_prec))
 
         elif opcion == "4":
@@ -55,7 +57,7 @@ def main():
                 for prod in resultados:
                     print(f"  - {prod}")
             else:
-                print("No se encontraron productos.")
+                print("No se encontraron coincidencias.")
 
         elif opcion == "5":
             todos = inventario.listar_todos()
@@ -67,7 +69,8 @@ def main():
                 print("El inventario está vacío.")
 
         else:
-            print("Opción inválida. Intenta nuevamente.")
+            print("Opción inválida.")
 
 if __name__ == "__main__":
     main()
+    
